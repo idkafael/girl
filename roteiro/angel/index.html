@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro Angel · Girl Agência</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --preto:#000; --rosa:#E6007E; --azul:#1F3BFF; --creme:#F3E9D2; --tinta:#1A1A1A; --branco:#fff;
+    --display:Anton, Impact, "Arial Narrow", sans-serif;
+    --texto:Montserrat, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--creme);color:var(--tinta);font-family:var(--texto);font-size:15px;line-height:1.5}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+
+  /* topo */
+  .topo{background:var(--preto);color:var(--creme);border-bottom:4px solid var(--rosa)}
+  .topo .wrap{padding-top:28px;padding-bottom:28px}
+  .marca{font-family:var(--display);font-size:20px;letter-spacing:.5px}
+  .marca b{color:var(--rosa);font-weight:400}
+  .tag{display:inline-block;margin-top:14px;background:var(--rosa);color:var(--creme);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px}
+  h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(40px,9vw,76px);line-height:.95;margin-top:10px}
+  h1 span{color:var(--rosa)}
+  .sub{max-width:640px;margin-top:12px;font-size:16px;opacity:.9}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .meta span{border:2px solid var(--creme);padding:4px 10px;font-weight:700;font-size:13px}
+
+  /* botões de calendário */
+  .botoes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px;max-width:1068px}
+  @media (max-width:900px){.botoes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:440px){.botoes{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:480px){.botoes{grid-template-columns:minmax(0,1fr)}}
+  .btn{display:block;text-align:center;text-decoration:none;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(20px,4vw,26px);letter-spacing:.02em;padding:14px 16px;border:3px solid var(--creme);color:var(--creme);background:transparent;box-shadow:5px 5px 0 var(--creme);transition:transform .1s}
+  .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--creme)}
+  .btn--x[aria-selected="true"]{background:var(--azul);border-color:var(--azul)}
+  .btn--ig[aria-selected="true"]{background:var(--rosa);border-color:var(--rosa)}
+  .btn--pv[aria-selected="true"]{background:var(--creme);color:var(--preto)}
+  .btn--ch[aria-selected="true"]{background:#16A34A;border-color:#16A34A}
+  .btn[aria-selected="false"]{opacity:.75}
+  .meta-linha{margin-top:14px;font-weight:700;font-size:13px;opacity:.8}
+  body.so-x [data-so]:not([data-so="x"]), body.so-ig [data-so]:not([data-so="ig"]), body.so-pv [data-so]:not([data-so="pv"]), body.so-ch [data-so]:not([data-so="ch"]){display:none}
+  body.so-pv .regras, body.so-ch .regras{display:none}
+  .barra, #calendario{display:none}
+  body.so-x .regras, body.so-ig .regras{grid-template-columns:minmax(0,1fr)}
+
+  /* regras */
+  .regras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0}
+  @media (max-width:720px){.regras{grid-template-columns:minmax(0,1fr)}}
+  .regra{border:3px solid var(--preto);box-shadow:6px 6px 0 var(--preto);background:var(--branco);padding:20px}
+  .regra h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:28px;line-height:1;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .regra--ig h2 i{background:var(--rosa)}
+  .regra--x h2 i{background:var(--azul)}
+  .regra h2 i{display:inline-block;width:14px;height:14px;border:2px solid var(--preto)}
+  .regra ul{list-style:none;display:grid;gap:8px}
+  .regra li{padding-left:20px;position:relative}
+  .regra li::before{content:"→";position:absolute;left:0;font-weight:800}
+
+  /* filtros */
+  .barra{position:sticky;top:0;z-index:5;background:var(--creme);border-bottom:3px solid var(--preto);padding:12px 0}
+  .barra .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .barra small{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:11px;margin-right:4px}
+  .chip{font:800 13px var(--texto);border:2px solid var(--preto);background:var(--branco);color:var(--preto);padding:7px 12px;cursor:pointer;box-shadow:2px 2px 0 var(--preto)}
+  .chip[aria-pressed="true"]{background:var(--preto);color:var(--creme)}
+  .chip--ig[aria-pressed="true"]{background:var(--rosa);color:var(--creme)}
+  .chip--x[aria-pressed="true"]{background:var(--azul);color:var(--creme)}
+  .sep{width:2px;height:24px;background:var(--preto);margin:0 4px}
+
+  /* semanas */
+  .semana{margin:34px 0}
+  .semana-topo{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:3px solid var(--preto);padding-bottom:10px;margin-bottom:16px}
+  .semana-topo h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,6vw,44px);line-height:1}
+  .semana-topo h2 em{font-style:normal;color:var(--rosa)}
+  .semana-topo .datas{font-weight:800}
+  .semana-topo p{flex-basis:100%;font-size:15px}
+
+  .dias{display:grid;gap:14px}
+  .dia{display:grid;grid-template-columns:86px minmax(0,1fr);border:3px solid var(--preto);background:var(--branco)}
+  @media (max-width:640px){.dia{grid-template-columns:minmax(0,1fr)}}
+  .data{background:var(--preto);color:var(--creme);padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  @media (max-width:640px){.data{flex-direction:row;justify-content:flex-start;gap:10px;padding:8px 12px}}
+  .data b{font-family:var(--display);font-weight:400;font-size:34px;line-height:1}
+  .data span{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+  .data .hoje{background:var(--rosa);padding:2px 6px;margin-top:4px}
+  @media (max-width:640px){.data .hoje{margin-top:0}}
+  .dia.destaque .data{background:var(--rosa)}
+  .redes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:820px){.redes{grid-template-columns:minmax(0,1fr)}}
+  .rede{padding:14px 16px;border-left:3px solid var(--preto)}
+  @media (max-width:820px){.rede{border-left:0;border-top:3px solid var(--preto)}.rede:first-child{border-top:0}}
+  @media (max-width:640px){.rede:first-child{border-top:3px solid var(--preto)}}
+  .rede h3{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+  .rede h3 i{display:inline-block;width:12px;height:12px;border:2px solid var(--preto)}
+  .rede--ig h3 i{background:var(--rosa)}
+  .rede--x h3 i{background:var(--azul)}
+  .post{margin-bottom:10px}
+  .post:last-child{margin-bottom:0}
+  .post .fmt{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;border:2px solid var(--preto);padding:1px 6px;margin-right:6px}
+  .rede--ig .fmt{background:#FFE3F2}
+  .rede--x .fmt{background:#E3E8FF}
+  .post .hora{font-size:12px;font-weight:700;opacity:.7}
+  .post p{margin-top:4px}
+  .post q{display:block;margin-top:4px;font-style:italic;quotes:"“" "”";border-left:3px solid var(--rosa);padding-left:8px}
+  .rede--x .post q{border-left-color:var(--azul)}
+
+  body.so-ig .rede--x, body.so-x .rede--ig{display:none}
+  body.so-ig .redes, body.so-x .redes{grid-template-columns:minmax(0,1fr)}
+  body.so-ig .rede, body.so-x .rede{border-left:0}
+  @media (max-width:640px){body.so-ig .rede, body.so-x .rede{border-top:3px solid var(--preto)}}
+
+  /* gravar */
+  .gravar{border:3px solid var(--preto);box-shadow:6px 6px 0 var(--preto);background:var(--azul);color:var(--creme);padding:22px;margin:40px 0}
+  .gravar h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:32px;line-height:1;margin-bottom:12px}
+  .gravar ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;list-style:none}
+  @media (max-width:640px){.gravar ul{grid-template-columns:minmax(0,1fr)}}
+  .gravar li{padding-left:22px;position:relative}
+  .gravar li::before{content:"□";position:absolute;left:0;font-weight:800}
+
+  /* coleta */
+  .coleta{margin:28px 0}
+  .coleta-topo{border-bottom:3px solid var(--preto);padding-bottom:10px;margin-bottom:16px}
+  .coleta-topo .tag{margin-top:0;background:var(--azul)}
+  .coleta-topo h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,6vw,44px);line-height:1;margin-top:8px}
+  .coleta-topo p{margin-top:6px}
+  .fixado{border:3px solid var(--preto);box-shadow:6px 6px 0 var(--rosa);background:var(--branco);color:var(--tinta);padding:20px;margin-bottom:20px;border-left:10px solid var(--rosa)}
+  .fixado h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:26px;line-height:1;margin-bottom:8px;color:var(--rosa)}
+  .fixado p{font-size:15px;font-weight:500}
+  .fixado q{display:block;font-size:17px;font-weight:700;quotes:"“" "”";background:var(--preto);color:var(--creme);padding:12px 14px;margin:10px 0}
+  .fixado b{font-weight:800;background:#FFE3F2;padding:0 3px}
+  .tipos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  @media (max-width:720px){.tipos{grid-template-columns:minmax(0,1fr)}}
+  .tipo{border:3px solid var(--preto);background:var(--branco);padding:16px}
+  .tipo-topo{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .tipo h3{font-size:16px;font-weight:800}
+  .qtd{font-family:var(--display);font-size:22px;color:var(--azul);white-space:nowrap}
+  .tipo ul{list-style:none;display:grid;gap:4px;margin-top:6px}
+  .tipo li{padding-left:16px;position:relative;font-size:14px}
+  .tipo li::before{content:"•";position:absolute;left:2px;font-weight:800}
+  .refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .refs a{font-size:12px;font-weight:800;text-decoration:none;color:var(--preto);border:2px solid var(--preto);padding:3px 8px;background:#E3E8FF}
+  .refs a:hover{background:var(--azul);color:var(--creme)}
+  .alerta{border:3px solid var(--preto);background:#FFF4C2;padding:14px 16px;margin-top:16px;font-size:14px}
+  .alerta b{font-weight:800}
+  .total{margin-top:14px;font-weight:800}
+
+  /* marcações de entrega */
+  .marcas{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+  .entrega{min-width:40px;height:36px;padding:0 10px;font:800 14px var(--texto);border:2px solid var(--preto);background:var(--branco);color:var(--preto);cursor:pointer;box-shadow:2px 2px 0 var(--preto)}
+  .entrega:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--preto)}
+  .entrega[aria-pressed="true"]{background:#16A34A;color:var(--branco);border-color:#0B5D29}
+  .entrega[aria-pressed="true"]::before{content:"✓ "}
+  .entrega:disabled{opacity:.5;cursor:wait}
+  .marcas--fixado .entrega{min-width:150px}
+  .tipo.completo{border-color:#16A34A;box-shadow:4px 4px 0 #16A34A}
+  .tipo .feitos{font-size:12px;font-weight:800;color:#16A34A;margin-left:6px}
+  .progresso{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+  .progresso-barra{flex:1;min-width:160px;height:16px;border:2px solid var(--preto);background:var(--branco)}
+  .progresso-barra span{display:block;height:100%;width:0;background:#16A34A;transition:width .3s}
+  .progresso b{font-weight:800;font-size:14px}
+  .dica-marcas{font-size:13px;margin-top:6px;opacity:.8}
+
+  .escada{width:100%;border-collapse:collapse;background:var(--branco);border:3px solid var(--preto);margin:6px 0 20px;font-size:14px}
+  .escada th,.escada td{border:2px solid var(--preto);padding:8px 10px;text-align:left;vertical-align:top}
+  .escada th{background:var(--preto);color:var(--creme);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  .escada td:first-child{font-family:var(--display);font-size:20px;text-align:center;width:44px}
+  .tabela-scroll{overflow-x:auto}
+  .sub-titulo{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:26px;line-height:1;margin:26px 0 10px}
+  .opcional{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;background:#FFF4C2;border:2px solid var(--preto);padding:1px 6px;margin-left:6px;vertical-align:middle}
+
+  .scripts{display:grid;gap:18px}
+  .script{border:3px solid var(--preto);box-shadow:6px 6px 0 var(--preto);background:var(--branco)}
+  .script-topo{background:var(--preto);color:var(--creme);padding:14px 16px}
+  .script-topo h4{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:26px;line-height:1}
+  .script-topo p{font-size:14px;margin-top:6px;opacity:.9}
+  .script .marcas{padding:10px 16px 0}
+  .etapa{padding:12px 16px;border-top:2px solid var(--preto)}
+  .etapa:first-of-type{border-top:0}
+  .etapa h5{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#16A34A;margin-bottom:6px}
+  .etapa ol{padding-left:20px;display:grid;gap:8px}
+  .etapa li::marker{font-weight:800}
+  .etapa .fala{display:block;margin-top:4px;font-style:italic;border-left:3px solid #16A34A;padding-left:8px}
+
+  .agenda{margin:30px 0}
+  .agenda-total{font-weight:800;margin:8px 0 10px}
+  .agenda-lista{display:grid;gap:8px}
+  .ag-linha{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:start;gap:12px;background:var(--branco);border:3px solid var(--preto);padding:8px 10px}
+  .ag-posts{display:grid;gap:8px}
+  .ag-post{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+  .ag-post + .ag-post{border-top:2px dashed #ccc;padding-top:8px}
+  .ag-linha.feito{border-color:#16A34A;background:#F0FFF4}
+  .ag-linha.passado:not(.feito){border-color:#D97706;background:#FFF7E6}
+  .ag-data{font-family:var(--display);font-size:22px;line-height:1}
+  .ag-data small{display:block;font-family:var(--texto);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+  .ag-desc{font-size:14px}
+  .ag-desc b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  .agendar{min-width:110px}
+  @media (max-width:520px){.ag-linha{grid-template-columns:56px minmax(0,1fr)}.ag-post{grid-template-columns:minmax(0,1fr)}}
+
+  footer{background:var(--preto);color:var(--creme);text-align:center;padding:22px 16px;font-size:13px;margin-top:40px}
+  footer b{color:var(--rosa)}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="marca">girl<b>.</b> agência</div>
+    <span class="tag">Roteiro interno · não divulgar</span>
+    <h1>Roteiro <span>Angel</span></h1>
+    <p class="sub">O que você precisa gravar e entregar, separado por rede. O Instagram vende você; o X e o Telegram entregam as prévias e levam pro Privacy Free.</p>
+    <div class="botoes" role="tablist" aria-label="Calendários">
+      <a class="btn btn--x" href="#twitter" data-view="x" role="tab">Calendário Twitter</a>
+      <a class="btn btn--ig" href="#instagram" data-view="ig" role="tab">Calendário Instagram</a>
+      <a class="btn btn--pv" href="#privacy" data-view="pv" role="tab">Feed Privacy</a>
+      <a class="btn btn--ch" href="#chat" data-view="ch" role="tab">Chat Privacy</a>
+    </div>
+    <p class="meta-linha">Esboço · datas e agenda de postagens a definir</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="coleta" id="coleta" data-so="x">
+    <div class="coleta-topo">
+      <span class="tag" style="background:var(--azul)">Etapa 1 · X (Twitter)</span>
+      <h2>Coleta de mídias</h2>
+      <p>Meta: <b>1 post por dia no X</b>. Grave tudo antes e mande pra agência: a gente organiza, censura o que precisar e agenda.</p>
+      <div class="progresso"><div class="progresso-barra"><span></span></div><b>Carregando entregas…</b></div>
+      <p class="dica-marcas">Toque no número de cada mídia quando ela for entregue. A marcação fica salva e aparece igual pra você e pra agência.</p>
+    </div>
+
+    <div class="fixado">
+      <h3>★ Post fixado: chamada de vídeo</h3>
+      <div class="marcas marcas--fixado" data-grupo="fixado" data-qtd="1"></div>
+      <p>Vídeo curto, de frente pra câmera, lendo em voz alta a pergunta de um seguidor ("você faz chamada?") e respondendo:</p>
+      <q>Faço sim. Tava agora mesmo respondendo umas pessoas lá na laranjinha… se você quiser me ver ao vivo, me chama por lá 😘</q>
+      <p>Essencial: <b>ler a pergunta da caixinha em voz alta</b> e responder seguindo a estrutura acima, do seu jeito e no seu tom. Fica fixado no topo do perfil o mês inteiro.</p>
+    </div>
+
+    <div class="tipos">
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Vídeos de provocação de lingerie</h3><span class="qtd">6 vídeos</span></div>
+        <div class="marcas" data-grupo="x-lingerie" data-qtd="6"></div>
+        <ul>
+          <li>Mão passeando pelo corpo por cima da lingerie, sem tirar</li>
+          <li>10 a 20 segundos, celular parado ou na mão</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Fotos de toalha no espelho</h3><span class="qtd">5 fotos</span></div>
+        <div class="marcas" data-grupo="x-toalha" data-qtd="5"></div>
+        <ul>
+          <li>De preferência molhada, saindo do banho</li>
+          <li>Toalha segurando no limite, colo e pernas aparecendo</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Fotos de lingerie na cama ou cadeira</h3><span class="qtd">5 fotos</span></div>
+        <div class="marcas" data-grupo="x-cama" data-qtd="5"></div>
+        <ul>
+          <li>Deitada ou sentada de frente pro espelho</li>
+          <li>Ângulos variados: de frente, de lado, de cima</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Fotos de nudez explícita</h3><span class="qtd">4 fotos</span></div>
+        <div class="marcas" data-grupo="x-nudez" data-qtd="4"></div>
+        <ul>
+          <li>A agência censura antes de postar no X</li>
+          <li>A versão sem censura vai pro Privacy</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Vídeos de "descuido"</h3><span class="qtd">4 vídeos</span></div>
+        <div class="marcas" data-grupo="x-descuido" data-qtd="4"></div>
+        <ul>
+          <li>Você fazendo algo da rotina (cozinha, espelho, trocando de roupa) e a nudez aparece de relance</li>
+          <li>Com a câmera frontal, mostra no máximo 1 segundo</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Exibicionismo encenado</h3><span class="qtd">2 vídeos</span></div>
+        <div class="marcas" data-grupo="x-exib" data-qtd="2"></div>
+        <ul>
+          <li>Lugar que <b>parece</b> público mas é privado: varanda fechada, quintal, garagem, carro parado em local privado</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="total">Total: 26 mídias + o vídeo do post fixado.</p>
+  </section>
+
+  <section class="coleta coleta--pv" id="coleta-pv" data-so="pv">
+    <div class="coleta-topo">
+      <span class="tag" style="background:var(--preto)">Etapa 3 · Feed do Privacy</span>
+      <h2>Feed Privacy (Free)</h2>
+      <p>A operação fica centralizada no <b>Privacy Free</b>. O que é <b>free</b> mostra o que a assinante ganha, e o que é <b>pago</b> é vendido à parte. Grave e mande pra agência, que a gente organiza e posta.</p>
+      <div class="progresso"><div class="progresso-barra"><span></span></div><b>Carregando entregas…</b></div>
+      <p class="dica-marcas">Toque no número de cada mídia quando ela for entregue. A marcação fica salva e aparece igual pra você e pra agência.</p>
+    </div>
+
+    <div class="tipos">
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Vídeos explícitos longos (pagos)</h3><span class="qtd">2 vídeos</span></div>
+        <div class="marcas" data-grupo="pv-longo" data-qtd="2"></div>
+        <ul>
+          <li>8 minutos cada, cena completa</li>
+          <li>O vídeo 1 abre o mês e o vídeo 2 fecha o mês</li>
+          <li>Solo ou com parceiro, dentro dos seus limites (a combinar)</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Prévias dos vídeos longos (free)</h3><span class="qtd">2 vídeos</span></div>
+        <div class="marcas" data-grupo="pv-previa" data-qtd="2"></div>
+        <ul>
+          <li>No máximo 40 segundos, um de cada vídeo longo, postada junto com ele</li>
+          <li>Corta antes da parte principal, pra puxar pro pago</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Vídeos solo</h3><span class="qtd">3 vídeos</span></div>
+        <div class="marcas" data-grupo="pv-solo" data-qtd="3"></div>
+        <ul>
+          <li>5 minutos cada, cada um num lugar diferente</li>
+          <li>Os números 1 e 2 são free, o 3 é pago</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Vídeos chamando pro chat</h3><span class="qtd">10 vídeos</span></div>
+        <div class="marcas" data-grupo="pv-chat" data-qtd="10"></div>
+        <ul>
+          <li>30 segundos cada, se exibindo e chamando pro chat ou pra chamadinha</li>
+          <li>Fala direta pra câmera, como se fosse pra uma pessoa só</li>
+          <li>Postar 1 a cada 3 dias no feed</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Fotos explícitas</h3><span class="qtd">10 fotos</span></div>
+        <div class="marcas" data-grupo="pv-fotos" data-qtd="10"></div>
+        <ul>
+          <li>Variar bastante: com roupa mostrando alguma coisa, sem roupa nenhuma, ângulos e lugares diferentes</li>
+          <li>Nenhuma parecida com a outra</li>
+          <li>Não podem ser iguais às fotos usadas no chat</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="total">Total: 27 mídias no mês (3 vídeos pagos e 24 mídias no feed).</p>
+  </section>
+
+  <section class="coleta coleta--ch" id="coleta-ch" data-so="ch">
+    <div class="coleta-topo">
+      <span class="tag" style="background:#16A34A">Etapa 4 · Chat do Privacy</span>
+      <h2>💰 Chat do Privacy</h2>
+      <p>Hoje os disparos são só oferta. A ideia é <b>puxar conversa</b>: o teste das 2 primeiras semanas, os convites pra chamada e o kit de sexting que o chatter vende em escadinha.</p>
+      <div class="progresso"><div class="progresso-barra"><span></span></div><b>Carregando entregas…</b></div>
+      <p class="dica-marcas">Toque no número de cada mídia quando ela for entregue. A marcação fica salva e aparece igual pra você e pra agência.</p>
+    </div>
+
+    <h3 class="sub-titulo">Teste no Privacy Free · 2 semanas</h3>
+    <p>3 disparos por semana: <b>2 de conversa e 1 de oferta</b>. Ninguém sabe ainda como a base vai reagir, porque ela está acostumada a receber só oferta. Por isso as 2 primeiras semanas são de teste: a gente mede quantos respondem e quantos compram antes de mudar tudo.</p>
+    <div class="tipos">
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Disparos do teste (2 semanas)</h3><span class="qtd">6 disparos</span></div>
+        <div class="marcas" data-grupo="ch-teste" data-qtd="6"></div>
+        <ul>
+          <li>Segunda (conversa): áudio ou foto puxando papo, sem oferta. Ex.: “acordei com saudade de alguém… adivinha quem?”</li>
+          <li>Quarta (conversa): continua a historinha da semana e termina com uma pergunta, pra pessoa responder</li>
+          <li>Sexta (oferta): a sessão da historinha à venda, pra quem respondeu e pra base toda</li>
+          <li>Os números 1 a 6 são os disparos das 2 semanas, na ordem</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub-titulo">Convites pra chamada · disparos free</h3>
+    <p>Datas a definir com a agenda de disparos.</p>
+    <div class="tipos">
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Vídeos de convite pra chamada</h3><span class="qtd">8 vídeos</span></div>
+        <div class="marcas" data-grupo="ch-convite" data-qtd="8"></div>
+        <ul>
+          <li>Saindo do banho, de toalha, fazendo o convite</li>
+          <li>Deitada na cama de pijama ou lingerie, puxando o lençol devagar e chamando pra chamada</li>
+          <li>Se arrumando pra dormir, tirando a maquiagem: “ainda dá tempo de uma chamadinha?”</li>
+          <li>Chegando em casa, tirando o salto e o vestido</li>
+          <li>Varia com a sua rotina: as cenas acima são exemplos</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub-titulo">Kit de sexting · escadinha</h3>
+    <p>O chatter nunca solta o mais quente de cara: cada degrau sobe um pouco a intensidade e o preço (Guia 03, Chatter).</p>
+    <div class="tabela-scroll"><table class="escada">
+      <thead><tr><th>#</th><th>Degrau</th><th>Mídia do kit</th><th>Preço</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Provocação leve</td><td>Banho 1 (rosto) e banho 2 (colo)</td><td>R$ 10–15</td></tr>
+        <tr><td>2</td><td>Sensual, insinuante</td><td>Banho 3 (bunda), banho 4 (corpo todo), vídeos se exibindo</td><td>R$ 15–25</td></tr>
+        <tr><td>3</td><td>Sem roupa, provocação</td><td>Banho 5 (nudez frontal) e fotos de nudez</td><td>R$ 60–100</td></tr>
+        <tr><td>4</td><td>Vídeo curto</td><td>Vídeos de masturbação de 1 min</td><td>R$ 100–150</td></tr>
+        <tr><td>5</td><td>Clímax</td><td>Fotos pós-clímax · vídeo guiado sob pedido</td><td>R$ 200+</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tipos">
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Fotos no banho</h3><span class="qtd">5 fotos</span></div>
+        <div class="marcas" data-grupo="ch-banho" data-qtd="5"></div>
+        <ul>
+          <li>1: sem mostrar nada, só o rosto com expressão sexy</li>
+          <li>2: colo e decote, com a toalha</li>
+          <li>3: bunda</li>
+          <li>4: corpo todo</li>
+          <li>5: nudez frontal</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Vídeos se exibindo</h3><span class="qtd">5 vídeos</span></div>
+        <div class="marcas" data-grupo="ch-exib" data-qtd="5"></div>
+        <ul>
+          <li>8 a 10 segundos, sozinha</li>
+          <li>Variar lugares da casa, ângulos e iluminação</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Fotos de nudez</h3><span class="qtd">5 fotos</span></div>
+        <div class="marcas" data-grupo="ch-nudez" data-qtd="5"></div>
+        <ul>
+          <li>Variar ângulos, cenários e iluminação</li>
+          <li>Diferentes das fotos do feed</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Vídeos de masturbação</h3><span class="qtd">2 vídeos</span></div>
+        <div class="marcas" data-grupo="ch-masturb" data-qtd="2"></div>
+        <ul>
+          <li>1 minuto cada</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Fotos pós-clímax</h3><span class="qtd">5 fotos</span></div>
+        <div class="marcas" data-grupo="ch-climax" data-qtd="5"></div>
+        <ul>
+          <li>Expressão e corpo relaxado, variando ângulos e iluminação</li>
+          <li>Fecham a sessão (topo da escadinha)</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Vídeo de masturbação guiada<span class="opcional">sob pedido</span></h3><span class="qtd">1 vídeo</span></div>
+        <div class="marcas" data-grupo="ch-guiada" data-qtd="1"></div>
+        <ul>
+          <li>2 a 3 minutos, falando com quem assiste</li>
+          <li>Não é obrigatório, mas se pedirem a gente precisa ter</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub-titulo">Historinhas de sexting · scripts de sessão</h3>
+    <p>Cada script é uma sessão completa, gravada de uma vez só, na ordem: 1 provocação, 1 gancho, 3 vídeos esquentando e 1 explícito. <b>As falas são sugestões: diga do seu jeito e no seu tom.</b> Nada passa dos limites que você definir com a agência.</p>
+    <div class="scripts">
+      <article class="script">
+        <div class="script-topo"><h4>Script · Banho</h4><p>Mesma toalha e mesmo banheiro do começo ao fim. Luz do banheiro acesa e nada de janela no enquadramento, pra não dar pra saber se é dia ou noite.</p></div>
+        <div class="marcas" data-grupo="ch-script-banho" data-qtd="6"></div>
+        <div class="etapa"><h5>Etapa 1 · Provocação, sem explícito</h5><ol>
+            <li>Foto no espelho embaçado, enrolada na toalha, cabelo preso e ombros molhados</li>
+        </ol></div>
+        <div class="etapa"><h5>Etapa 2 · Gancho (8 a 10s)</h5><ol>
+            <li>Liga o chuveiro e testa a água com a mão, olhando pra câmera<span class="fala">“Vou entrar no banho… quer me fazer companhia?”</span></li>
+        </ol></div>
+        <div class="etapa"><h5>Etapa 3 · Esquentando (25 a 35s cada)</h5><ol>
+            <li>Vídeo 1: de costas, deixa a toalha cair e olha por cima do ombro<span class="fala">“Fecha a porta pra mim?”</span></li>
+            <li>Vídeo 2: de frente, água escorrendo pelo colo, mãos cobrindo os seios<span class="fala">“Tá vendo o que você tá perdendo?”</span></li>
+            <li>Vídeo 3: nudez, mão descendo pelo corpo<span class="fala">“Imagina você aqui comigo agora.”</span></li>
+        </ol></div>
+        <div class="etapa"><h5>Etapa 4 · Explícito mais intenso (40s a 1 min)</h5><ol>
+            <li>Masturbação no chuveiro até o fim</li>
+        </ol></div>
+      </article>
+      <article class="script">
+        <div class="script-topo"><h4>Script · Acordando</h4><p>Mesma camiseta larga (ou camisola) e mesma cama bagunçada do começo ao fim. Cortina fechada e abajur aceso, pra não dar pra saber se é dia ou noite.</p></div>
+        <div class="marcas" data-grupo="ch-script-manha" data-qtd="6"></div>
+        <div class="etapa"><h5>Etapa 1 · Provocação, sem explícito</h5><ol>
+            <li>Foto deitada de camiseta larga, pernas de fora, cara de quem acabou de acordar</li>
+        </ol></div>
+        <div class="etapa"><h5>Etapa 2 · Gancho (8 a 10s)</h5><ol>
+            <li>Puxa o lençol devagar, se espreguiçando<span class="fala">“Acordei pensando em você… e você?”</span></li>
+        </ol></div>
+        <div class="etapa"><h5>Etapa 3 · Esquentando (25 a 35s cada)</h5><ol>
+            <li>Vídeo 1: de bruços, a camiseta sobe e mostra a bunda<span class="fala">“Volta pra cama comigo.”</span></li>
+            <li>Vídeo 2: tira a camiseta de costas e vira cobrindo os seios com o braço<span class="fala">“Isso aqui é só pra você.”</span></li>
+            <li>Vídeo 3: nudez, deitada, mão descendo<span class="fala">“Tô sem nada por baixo do lençol.”</span></li>
+        </ol></div>
+        <div class="etapa"><h5>Etapa 4 · Explícito mais intenso (40s a 1 min)</h5><ol>
+            <li>Masturbação na cama até o fim (com brinquedo, se você topar)</li>
+        </ol></div>
+      </article>
+      <article class="script">
+        <div class="script-topo"><h4>Script · Se arrumando pra sair</h4><p>Mesmo vestido, mesmo conjunto de lingerie e mesmo quarto com espelho do começo ao fim. Cortina fechada e luz de abajur.</p></div>
+        <div class="marcas" data-grupo="ch-script-sair" data-qtd="6"></div>
+        <div class="etapa"><h5>Etapa 1 · Provocação, sem explícito</h5><ol>
+            <li>Foto no espelho com o vestido justo, terminando a maquiagem</li>
+        </ol></div>
+        <div class="etapa"><h5>Etapa 2 · Gancho (8 a 10s)</h5><ol>
+            <li>Abre o zíper do vestido devagar, olhando pra câmera<span class="fala">“Me ajuda a escolher a lingerie?”</span></li>
+        </ol></div>
+        <div class="etapa"><h5>Etapa 3 · Esquentando (25 a 35s cada)</h5><ol>
+            <li>Vídeo 1: o vestido cai, mostra a lingerie de costas e de frente<span class="fala">“Essa ou a preta?”</span></li>
+            <li>Vídeo 2: tira o sutiã de costas e olha por cima do ombro<span class="fala">“Acho que desisti de sair.”</span></li>
+            <li>Vídeo 3: nudez, de frente, sentada na cama<span class="fala">“Vem cá.”</span></li>
+        </ol></div>
+        <div class="etapa"><h5>Etapa 4 · Explícito mais intenso (40s a 1 min)</h5><ol>
+            <li>Masturbação na frente do espelho até o fim</li>
+        </ol></div>
+      </article>
+    </div>
+
+    <p class="total">Total: 6 disparos de teste + 8 convites + 22 mídias de sexting (+1 sob pedido) + 3 scripts (18 mídias).</p>
+  </section>
+
+  <section class="coleta coleta--ig" id="coleta-ig" data-so="ig">
+    <div class="coleta-topo">
+      <span class="tag" style="background:var(--rosa)">Etapa 2 · Instagram</span>
+      <h2>Coleta de mídias</h2>
+      <p>Meta: <b>1 post por dia no feed + stories todo dia</b>. No Instagram nada é explícito: o produto é você (rotina, estilo e personalidade). O Instagram leva pro Privacy Free e pro Telegram de prévias.</p>
+      <div class="progresso"><div class="progresso-barra"><span></span></div><b>Carregando entregas…</b></div>
+      <p class="dica-marcas">Toque no número de cada mídia quando ela for entregue. A marcação fica salva e aparece igual pra você e pra agência.</p>
+    </div>
+
+    <div class="tipos">
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Reels de trend de áudio</h3><span class="qtd">5 reels</span></div>
+        <div class="marcas" data-grupo="ig-trend" data-qtd="5"></div>
+        <ul>
+          <li>Áudios em alta da semana (salve os que aparecerem no seu feed)</li>
+          <li>Humor ou provocação sem nudez</li>
+          <li>Texto na tela com o gancho</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Reels de provocação</h3><span class="qtd">5 reels</span></div>
+        <div class="marcas" data-grupo="ig-provoca" data-qtd="5"></div>
+        <ul>
+          <li>Olhar pra câmera, dança lenta, roupa justa ou biquíni</li>
+          <li>Sem nada explícito</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Reels de rotina e POV</h3><span class="qtd">4 reels</span></div>
+        <div class="marcas" data-grupo="ig-rotina" data-qtd="4"></div>
+        <ul>
+          <li>“Um dia comigo”: café, rua, academia ou trabalho</li>
+          <li>Se arrumando pra sair</li>
+          <li>Pós-banho de toalha no espelho (sem nada explícito)</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Fotos de feed</h3><span class="qtd">5 fotos</span></div>
+        <div class="marcas" data-grupo="ig-foto" data-qtd="5"></div>
+        <ul>
+          <li>Lifestyle: look do dia, rua, viagem, fim de tarde</li>
+          <li>Pelo menos 3 opções por foto pra gente escolher</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Fotos pros carrosséis</h3><span class="qtd">4 carrosséis</span></div>
+        <div class="marcas" data-grupo="ig-carrossel" data-qtd="4"></div>
+        <ul>
+          <li>6 a 8 fotos do dia a dia por carrossel</li>
+          <li>Temas: 5 coisas sobre mim, looks da semana, bastidores, respondendo vocês</li>
+        </ul>
+      </div>
+      <div class="tipo">
+        <div class="tipo-topo"><h3>Banco de stories</h3><span class="qtd">14 vídeos</span></div>
+        <div class="marcas" data-grupo="ig-stories" data-qtd="14"></div>
+        <ul>
+          <li>Vídeos curtos de rotina (5 a 15s)</li>
+          <li>2 a 3 por semana, além dos stories ao vivo do dia</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="total">Total: 37 mídias.</p>
+  </section>
+
+  <section class="regras">
+    <div class="regra regra--ig" data-so="ig">
+      <h2><i></i>Regras do Instagram</h2>
+      <ul>
+        <li>Nada explícito. O feed é rotina, estilo e personalidade.</li>
+        <li>A árvore de links atual não muda (é da agência de fora). O caminho pro Privacy Free e pro Telegram é por destaque ou stories (a definir).</li>
+        <li>Stories todo dia, mesmo nos dias sem post no feed (caixinha, enquete, bastidor).</li>
+      </ul>
+    </div>
+    <div class="regra regra--x" data-so="x">
+      <h2><i></i>Regras do X</h2>
+      <ul>
+        <li>Link dos seus links no comentário fixado do post.</li>
+        <li>Postar no horário de pico: 22h à 1h. Fim de semana, até 2h.</li>
+        <li>Prévia é sempre teaser: mostra o começo, a versão completa fica no Privacy.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>Roteiro interno da <b>Girl Agência</b>. Página fora do site: só acessa quem tem o link.</footer>
+
+<script>
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));}
+// ---- marcações de entrega (salvas no banco, iguais pra todos) ----
+const ROTEIRO = "angel";
+let entregas = {};
+let bancoOk = true;
+function fmtData(iso){ try{ const d=new Date(iso); return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); }catch(e){ return ""; } }
+function montarMarcas(){
+  document.querySelectorAll(".marcas").forEach(box=>{
+    const g = box.dataset.grupo, n = Number(box.dataset.qtd);
+    box.innerHTML = "";
+    for(let i=1;i<=n;i++){
+      const id = `${g}-${i}`;
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "entrega"; b.dataset.id = id;
+      b.textContent = g==="fixado" ? "Entregue" : String(i);
+      b.onclick = ()=>alternar(id, b);
+      box.appendChild(b);
+    }
+  });
+}
+function pintar(){
+  let total=0, feitos=0;
+  document.querySelectorAll(".entrega").forEach(b=>{
+    total++;
+    const quando = entregas[b.dataset.id];
+    b.setAttribute("aria-pressed", quando ? "true" : "false");
+    const ehAg = b.classList.contains("agendar");
+    b.title = quando ? (ehAg?"Agendado em ":"Entregue em ") + fmtData(quando) : (ehAg?"Marcar como agendado":"Marcar como entregue");
+    if(ehAg){ b.textContent = quando ? "Agendado" : "Agendar"; }
+    b.disabled = !bancoOk;
+    if(quando) feitos++;
+  });
+  document.querySelectorAll(".tipo").forEach(t=>{
+    const bs = t.querySelectorAll(".entrega"); if(!bs.length) return;
+    const f = [...bs].filter(b=>b.getAttribute("aria-pressed")==="true").length;
+    t.classList.toggle("completo", f===bs.length);
+    let tag = t.querySelector(".feitos");
+    if(!tag){ tag=document.createElement("span"); tag.className="feitos"; t.querySelector(".tipo-topo h3").appendChild(tag); }
+    tag.textContent = f ? `${f}/${bs.length} entregues` : "";
+  });
+  document.querySelectorAll(".ag-linha").forEach(l=>{
+    const bs=[...l.querySelectorAll(".agendar")];
+    l.classList.toggle("feito", bs.length>0 && bs.every(b=>b.getAttribute("aria-pressed")==="true"));
+  });
+  document.querySelectorAll(".agenda").forEach(sec=>{
+    const bs=[...sec.querySelectorAll(".agendar")];
+    const f=bs.filter(b=>b.getAttribute("aria-pressed")==="true").length;
+    const t=sec.querySelector(".agenda-total");
+    if(t) t.textContent = bancoOk ? `${f} de ${bs.length} posts agendados` : "";
+  });
+  document.querySelectorAll(".coleta").forEach(sec=>{
+    const bs=[...sec.querySelectorAll(".entrega")];
+    const f=bs.filter(b=>b.getAttribute("aria-pressed")==="true").length;
+    const pct=bs.length?Math.round(f/bs.length*100):0;
+    const fill=sec.querySelector(".progresso-barra span"), txt=sec.querySelector(".progresso b");
+    if(fill) fill.style.width=pct+"%";
+    if(txt) txt.textContent = bancoOk ? `${f} de ${bs.length} mídias entregues (${pct}%)` : "Marcações ainda não ativadas: falta conectar o banco na Vercel.";
+  });
+}
+async function carregar(){
+  try{
+    const r = await fetch(`/api/entregas?roteiro=${ROTEIRO}`, {cache:"no-store"});
+    const j = await r.json();
+    bancoOk = !!j.ok; if(j.ok) entregas = j.itens || {};
+  }catch(e){ bancoOk = false; }
+  pintar();
+}
+async function alternar(id, botao){
+  const feito = !entregas[id];
+  botao.disabled = true;
+  try{
+    const r = await fetch("/api/entregas", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({roteiro:ROTEIRO, id, feito})});
+    const j = await r.json();
+    if(j.ok) entregas = j.itens || {};
+  }catch(e){}
+  pintar();
+}
+montarMarcas(); pintar(); carregar();
+setInterval(carregar, 20000);
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) carregar(); });
+
+function mostrar(v){
+  document.body.classList.toggle("so-x", v==="x");
+  document.body.classList.toggle("so-ig", v==="ig");
+  document.body.classList.toggle("so-pv", v==="pv");
+  document.body.classList.toggle("so-ch", v==="ch");
+  document.querySelectorAll(".btn[data-view]").forEach(b=>b.setAttribute("aria-selected", b.dataset.view===v));
+}
+function pelaUrl(){ const h=location.hash; mostrar(h==="#instagram" ? "ig" : h==="#privacy" ? "pv" : h==="#chat" ? "ch" : "x"); }
+window.addEventListener("hashchange", pelaUrl);
+pelaUrl();
+</script>
+</body>
+</html>
