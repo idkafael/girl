@@ -42,10 +42,12 @@
   .btn--ig[aria-selected="true"]{background:var(--rosa);border-color:var(--rosa)}
   .btn--pv[aria-selected="true"]{background:var(--creme);color:var(--preto)}
   .btn--ch[aria-selected="true"]{background:#16A34A;border-color:#16A34A}
+  .btn--hj{grid-column:1/-1}
+  .btn--hj[aria-selected="true"]{background:var(--rosa);border-color:var(--rosa)}
   .btn[aria-selected="false"]{opacity:.75}
   .meta-linha{margin-top:14px;font-weight:700;font-size:13px;opacity:.8}
-  body.so-x [data-so]:not([data-so="x"]), body.so-ig [data-so]:not([data-so="ig"]), body.so-pv [data-so]:not([data-so="pv"]), body.so-ch [data-so]:not([data-so="ch"]){display:none}
-  body.so-pv .regras, body.so-ch .regras{display:none}
+  body.so-x [data-so]:not([data-so="x"]), body.so-ig [data-so]:not([data-so="ig"]), body.so-pv [data-so]:not([data-so="pv"]), body.so-ch [data-so]:not([data-so="ch"]), body.so-hj [data-so]:not([data-so="hj"]){display:none}
+  body.so-pv .regras, body.so-ch .regras, body.so-hj .regras{display:none}
   .barra, #calendario{display:none}
   body.so-x .regras, body.so-ig .regras{grid-template-columns:minmax(0,1fr)}
 
@@ -215,6 +217,7 @@
     <h1>Roteiro <span>Angel</span></h1>
     <p class="sub">O que você precisa gravar e entregar, separado por rede. O Instagram vende você; o X e o Telegram entregam as prévias e levam pro Privacy Free.</p>
     <div class="botoes" role="tablist" aria-label="Calendários">
+      <a class="btn btn--hj" href="#hoje" data-view="hj" role="tab">Hoje</a>
       <a class="btn btn--x" href="#twitter" data-view="x" role="tab">Calendário Twitter</a>
       <a class="btn btn--ig" href="#instagram" data-view="ig" role="tab">Instagram e TikTok</a>
       <a class="btn btn--pv" href="#privacy" data-view="pv" role="tab">Feed Privacy</a>
@@ -225,6 +228,40 @@
 </header>
 
 <main class="wrap">
+  <section class="coleta" id="coleta-hoje" data-so="hj">
+    <div class="coleta-topo">
+      <span class="tag" style="background:var(--rosa)">Hoje · quarta, 09/12</span>
+      <h2>O que mandar hoje</h2>
+      <p>Só isso por hoje. Quando mandar cada item, toque no número pra marcar como entregue.</p>
+    </div>
+
+    <div class="fixado">
+      <h3>1 · Fotos pro feed da semana</h3>
+      <div class="marcas marcas--fixado" data-grupo="hj-feed-0912" data-qtd="7"></div>
+      <p>Fotos normais do dia a dia, sem explícito. <b>Uma roupa diferente pra cada dia da semana</b>, e de cada roupa mande 2 ou 3 fotos. Com 7 roupas, a semana inteira fica pronta.</p>
+      <p>Cada número é uma roupa.</p>
+    </div>
+
+    <div class="fixado">
+      <h3>2 · Post fixado do Twitter: chamada de vídeo</h3>
+      <div class="marcas marcas--fixado" data-grupo="fixado" data-qtd="1"></div>
+      <p>Vídeo curto, de frente pra câmera, lendo em voz alta a pergunta de um seguidor ("você faz chamada?") e respondendo:</p>
+      <q>Faço sim. Tava agora mesmo respondendo umas pessoas lá na laranjinha… se você quiser me ver ao vivo, me chama por lá 😘</q>
+      <p>Essencial: <b>ler a pergunta da caixinha em voz alta</b> e responder seguindo a estrutura acima, do seu jeito e no seu tom.</p>
+    </div>
+
+    <div class="fixado">
+      <h3>3 · Disparo de hoje: "o que você tiraria primeiro?"</h3>
+      <div class="marcas marcas--fixado" data-grupo="ch-disparo1" data-qtd="3"></div>
+      <p>1: a foto do disparo. 2 e 3: as duas continuações.</p>
+      <p><b>Roupa:</b> camiseta vermelha larga e calcinha vermelha de tule, sentada na cama.</p>
+      <q>Se você pudesse escolher… o que <b>você tiraria</b> primeiro: a calcinha ou a camiseta?</q>
+      <p>Grave as duas continuações, com a mesma roupa e no mesmo cenário: uma tirando a camiseta e outra tirando a calcinha.</p>
+    </div>
+
+    <p class="total">Próximo: <b>sexta, 11/12</b>, vídeo de convite pra chamadinha. Está na aba Chat Privacy.</p>
+  </section>
+
   <section class="coleta" id="coleta" data-so="x">
     <div class="coleta-topo">
       <span class="tag" style="background:var(--azul)">Etapa 1 · X (Twitter)</span>
@@ -232,14 +269,6 @@
       <p>Meta: <b>1 post por dia no X</b>. Grave tudo antes e mande pra agência: a gente organiza, censura o que precisar e agenda.</p>
       <div class="progresso"><div class="progresso-barra"><span></span></div><b>Carregando entregas…</b></div>
       <p class="dica-marcas">Toque no número de cada mídia quando ela for entregue. A marcação fica salva e aparece igual pra você e pra agência.</p>
-    </div>
-
-    <div class="fixado">
-      <h3>★ Post fixado: chamada de vídeo</h3>
-      <div class="marcas marcas--fixado" data-grupo="fixado" data-qtd="1"></div>
-      <p>Vídeo curto, de frente pra câmera, lendo em voz alta a pergunta de um seguidor ("você faz chamada?") e respondendo:</p>
-      <q>Faço sim. Tava agora mesmo respondendo umas pessoas lá na laranjinha… se você quiser me ver ao vivo, me chama por lá 😘</q>
-      <p>Essencial: <b>ler a pergunta da caixinha em voz alta</b> e responder seguindo a estrutura acima, do seu jeito e no seu tom. Fica fixado no topo do perfil o mês inteiro.</p>
     </div>
 
     <div class="tipos">
@@ -292,7 +321,7 @@
       </div>
     </div>
 
-    <p class="total">Total: 26 mídias + o vídeo do post fixado.</p>
+    <p class="total">Total: 26 mídias. O post fixado está na aba Hoje.</p>
   </section>
 
   <section class="coleta coleta--pv" id="coleta-pv" data-so="pv">
@@ -363,13 +392,6 @@
     </div>
 
     <h3 class="sub-titulo">Teste no Privacy Free · 2 semanas</h3>
-    <div class="fixado">
-      <h3>★ Disparo 1 · quarta, 09/12 · "o que você tiraria primeiro?"</h3>
-      <div class="marcas marcas--fixado" data-grupo="ch-disparo1" data-qtd="1"></div>
-      <p><b>Roupa:</b> camiseta vermelha larga e calcinha vermelha de tule, sentada na cama.</p>
-      <q>Se você pudesse escolher… o que <b>você tiraria</b> primeiro: a calcinha ou a camiseta?</q>
-      <p>Grave as duas continuações, com a mesma roupa e no mesmo cenário: uma tirando a camiseta e outra tirando a calcinha.</p>
-    </div>
     <div class="fixado">
       <h3>★ Disparo 2 · sexta, 11/12 · convite pra chamadinha</h3>
       <div class="marcas marcas--fixado" data-grupo="ch-disparo2" data-qtd="1"></div>
@@ -700,9 +722,10 @@ function mostrar(v){
   document.body.classList.toggle("so-ig", v==="ig");
   document.body.classList.toggle("so-pv", v==="pv");
   document.body.classList.toggle("so-ch", v==="ch");
+  document.body.classList.toggle("so-hj", v==="hj");
   document.querySelectorAll(".btn[data-view]").forEach(b=>b.setAttribute("aria-selected", b.dataset.view===v));
 }
-function pelaUrl(){ const h=location.hash; mostrar(h==="#instagram" ? "ig" : h==="#privacy" ? "pv" : h==="#chat" ? "ch" : "x"); }
+function pelaUrl(){ const h=location.hash; mostrar(h==="#twitter" ? "x" : h==="#instagram" ? "ig" : h==="#privacy" ? "pv" : h==="#chat" ? "ch" : "hj"); }
 window.addEventListener("hashchange", pelaUrl);
 pelaUrl();
 </script>
