@@ -32,7 +32,7 @@
   .meta span{border:2px solid var(--creme);padding:4px 10px;font-weight:700;font-size:13px}
 
   /* botões de calendário */
-  .botoes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px;max-width:1068px}
+  .botoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px;max-width:1068px}
   @media (max-width:900px){.botoes{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:440px){.botoes{grid-template-columns:minmax(0,1fr)}}
   @media (max-width:480px){.botoes{grid-template-columns:minmax(0,1fr)}}
@@ -43,6 +43,7 @@
   .btn--pv[aria-selected="true"]{background:var(--creme);color:var(--preto)}
   .btn--ch[aria-selected="true"]{background:#16A34A;border-color:#16A34A}
   .btn--hj{grid-column:1/-1}
+  .btn[hidden]{display:none}
   .btn--hj[aria-selected="true"]{background:var(--rosa);border-color:var(--rosa)}
   .btn[aria-selected="false"]{opacity:.75}
   .meta-linha{margin-top:14px;font-weight:700;font-size:13px;opacity:.8}
@@ -220,7 +221,7 @@
     <p class="sub">O que você precisa gravar e entregar, separado por rede. O Instagram vende você; o X e o Telegram entregam as prévias e levam pro Privacy Free.</p>
     <div class="botoes" role="tablist" aria-label="Calendários">
       <a class="btn btn--hj" href="#hoje" data-view="hj" role="tab">Hoje</a>
-      <a class="btn btn--x" href="#twitter" data-view="x" role="tab">Calendário Twitter</a>
+      <a class="btn btn--x" hidden href="#twitter" data-view="x" role="tab">Calendário Twitter</a>
       <a class="btn btn--ig" href="#instagram" data-view="ig" role="tab">Instagram e TikTok</a>
       <a class="btn btn--pv" href="#privacy" data-view="pv" role="tab">Feed Privacy</a>
       <a class="btn btn--ch" href="#chat" data-view="ch" role="tab">Chat Privacy</a>
@@ -647,7 +648,7 @@ function mostrar(v){
   document.body.classList.toggle("so-hj", v==="hj");
   document.querySelectorAll(".btn[data-view]").forEach(b=>b.setAttribute("aria-selected", b.dataset.view===v));
 }
-function pelaUrl(){ const h=location.hash; mostrar(h==="#twitter" ? "x" : h==="#instagram" ? "ig" : h==="#privacy" ? "pv" : h==="#chat" ? "ch" : "hj"); }
+function pelaUrl(){ const h=location.hash; mostrar(h==="#instagram" ? "ig" : h==="#privacy" ? "pv" : h==="#chat" ? "ch" : "hj"); }
 window.addEventListener("hashchange", pelaUrl);
 pelaUrl();
 </script>
