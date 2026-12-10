@@ -232,20 +232,26 @@
 <main class="wrap">
   <section class="coleta" id="coleta-hoje" data-so="hj">
     <div class="coleta-topo">
-      <span class="tag" style="background:var(--rosa)">Hoje · quarta, 09/12</span>
+      <span class="tag" id="hoje-data" style="background:var(--rosa)">Hoje</span>
       <h2>O que mandar hoje</h2>
       <p>Só isso por hoje. Quando mandar cada item, toque no número pra marcar como entregue.</p>
     </div>
 
     <div class="fixado">
-      <h3>1 · Fotos pro feed da semana</h3>
+      <h3>Fotos pro feed da semana · entregue em 09/12</h3>
       <div class="marcas marcas--fixado" data-grupo="hj-feed-0912" data-qtd="7"></div>
+      <p>Feed agendado até 21/12.</p>
+    </div>
+
+    <div class="fixado" data-desde="2026-12-21">
+      <h3>Fotos pro feed da semana</h3>
+      <div class="marcas marcas--fixado" data-grupo="hj-feed-2112" data-qtd="7"></div>
       <p>Fotos normais do dia a dia, sem explícito. <b>Uma roupa diferente pra cada dia da semana</b>, e de cada roupa mande 2 ou 3 fotos. Com 7 roupas, a semana inteira fica pronta.</p>
       <p>Cada número é uma roupa.</p>
     </div>
 
     <div class="fixado">
-      <h3>2 · Post fixado do Twitter: chamada de vídeo</h3>
+      <h3>Post fixado do Twitter: chamada de vídeo</h3>
       <div class="marcas marcas--fixado" data-grupo="fixado" data-qtd="1"></div>
       <p>Vídeo curto, de frente pra câmera, lendo em voz alta a pergunta de um seguidor ("você faz chamada?") e respondendo:</p>
       <q>Faço sim. Tava agora mesmo respondendo umas pessoas lá na laranjinha… se você quiser me ver ao vivo, me chama por lá 😘</q>
@@ -253,7 +259,8 @@
     </div>
 
 
-    <p class="total">Próximo: <b>sexta, 11/12</b>, vídeo de convite pra chamadinha. Está na aba Chat Privacy.</p>
+    <p class="total" data-ate="2026-12-11">Próximo: <b>sexta, 11/12</b>, vídeo de convite pra chamadinha. Está na aba Chat Privacy.</p>
+    <p class="total" data-ate="2026-12-20">Próximas fotos do feed: <b>segunda, 21/12</b>.</p>
   </section>
 
   <section class="coleta" id="coleta" data-so="x">
@@ -601,7 +608,7 @@ const ROTEIRO = "angel";
 let entregas = {};
 let bancoOk = true;
 function fmtData(iso){ try{ const d=new Date(iso); return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); }catch(e){ return ""; } }
-const JA = {"ch-disparo1-1":"2026-12-08T21:00:00-03:00","ch-disparo1-2":"2026-12-08T21:00:00-03:00","ch-disparo1-3":"2026-12-08T21:00:00-03:00","ch-convite-1":"2026-12-09T12:00:00-03:00"};
+const JA = {"ch-disparo1-1":"2026-12-08T21:00:00-03:00","ch-disparo1-2":"2026-12-08T21:00:00-03:00","ch-disparo1-3":"2026-12-08T21:00:00-03:00","ch-convite-1":"2026-12-09T12:00:00-03:00","hj-feed-0912-1":"2026-12-09T18:00:00-03:00","hj-feed-0912-2":"2026-12-09T18:00:00-03:00","hj-feed-0912-3":"2026-12-09T18:00:00-03:00","hj-feed-0912-4":"2026-12-09T18:00:00-03:00","hj-feed-0912-5":"2026-12-09T18:00:00-03:00","hj-feed-0912-6":"2026-12-09T18:00:00-03:00","hj-feed-0912-7":"2026-12-09T18:00:00-03:00"};
 function montarMarcas(){
   document.querySelectorAll(".marcas").forEach(box=>{
     const g = box.dataset.grupo, n = Number(box.dataset.qtd);
@@ -680,6 +687,13 @@ async function alternar(id, botao){
   }catch(e){}
   pintar();
 }
+(function(){
+  const hoje = new Date().toLocaleDateString("en-CA",{timeZone:"America/Sao_Paulo"});
+  document.querySelectorAll("[data-desde]").forEach(e=>{ if(hoje < e.dataset.desde) e.remove(); });
+  document.querySelectorAll("[data-ate]").forEach(e=>{ if(hoje > e.dataset.ate) e.remove(); });
+  const t=document.getElementById("hoje-data");
+  if(t) t.textContent = "Hoje · " + new Date().toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo",weekday:"long",day:"2-digit",month:"2-digit"});
+})();
 montarMarcas(); pintar(); carregar();
 setInterval(carregar, 20000);
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) carregar(); });
