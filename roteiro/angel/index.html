@@ -163,6 +163,9 @@
   .tipo.completo{border-color:#16A34A;box-shadow:4px 4px 0 #16A34A}
   .fixado.completo{border-left-color:#16A34A;box-shadow:6px 6px 0 #16A34A;opacity:.8}
   .fixado.completo h3::after{content:" · concluído";color:#16A34A}
+  .feitas{margin-top:28px;border:3px solid #16A34A;padding:12px 16px;background:#fff}
+  .feitas summary{cursor:pointer;font-weight:800;color:#16A34A}
+  .feitas .feitas-lista{display:grid;gap:16px;margin-top:14px}
   .tipo .feitos{font-size:12px;font-weight:800;color:#16A34A;margin-left:6px}
   .progresso{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
   .progresso-barra{flex:1;min-width:160px;height:16px;border:2px solid var(--preto);background:var(--branco)}
@@ -326,6 +329,11 @@
         <div class="marcas" data-grupo="ag-grupo2" data-qtd="1"></div>
       </div>
     </div>
+
+    <details id="hoje-feitas" class="feitas" hidden>
+      <summary>Concluídas</summary>
+      <div class="feitas-lista"></div>
+    </details>
   </section>
 
   <section class="coleta" id="coleta" data-so="x">
@@ -715,6 +723,18 @@ function pintar(){
     c.classList.toggle("completo", ok);
     if(ok){ const irmaos=[...c.parentNode.children].filter(x=>x.classList.contains("fixado")); const ult=irmaos[irmaos.length-1]; if(ult!==c) ult.after(c); }
   });
+  const box=document.getElementById("hoje-feitas");
+  if(box){
+    const lista=box.querySelector(".feitas-lista");
+    document.querySelectorAll("#coleta-hoje .fixado, #coleta-hoje .tipo").forEach(el=>{
+      if(!el._casa){ const ph=document.createElement("span"); ph.hidden=true; el.before(ph); el._casa=ph; }
+      const ok=el.classList.contains("completo");
+      if(ok && !lista.contains(el)) lista.appendChild(el);
+      if(!ok && lista.contains(el)) el._casa.after(el);
+    });
+    const n=lista.children.length; box.hidden = n===0;
+    box.querySelector("summary").textContent = "Concluídas ("+n+")";
+  }
   document.querySelectorAll(".ag-linha").forEach(l=>{
     const bs=[...l.querySelectorAll(".agendar")];
     l.classList.toggle("feito", bs.length>0 && bs.every(b=>b.getAttribute("aria-pressed")==="true"));
