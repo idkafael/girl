@@ -242,6 +242,13 @@
     </div>
 
     <div class="fixado">
+      <h3>Stories do dia: online no chat do Privacy</h3>
+      <div class="marcas marcas--fixado" data-grupo-diario="hj-story" data-qtd="1"></div>
+      <p>Todo dia, um stories avisando que você está online no chat do Privacy, com o link no sticker.</p>
+      <q>Tô online agora lá no Privacy, respondendo todo mundo… <b>vem conversar comigo</b>.</q>
+    </div>
+
+    <div class="fixado">
       <h3>Começar a postar no Instagram da historinha</h3>
       <div class="marcas marcas--fixado" data-grupo="hj-ig-inicio" data-qtd="1"></div>
       <p>Comece com os vídeos da mãe do Pedro que já estão gravados.</p>
@@ -781,6 +788,7 @@ async function alternar(id, botao){
     if(d<=0){ e.remove(); return; }
     const f=e.querySelector(".falta"); if(f) f.textContent = d===1 ? "Falta 1 dia" : `Faltam ${d} dias`;
   });
+  document.querySelectorAll("[data-grupo-diario]").forEach(e=>{ e.dataset.grupo = e.dataset.grupoDiario + "-" + hoje.replaceAll("-",""); });
   const t=document.getElementById("hoje-data");
   if(t) t.textContent = "Hoje · " + new Date().toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo",weekday:"long",day:"2-digit",month:"2-digit"});
 })();
