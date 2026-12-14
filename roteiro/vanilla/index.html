@@ -242,7 +242,7 @@
     </div>
 
     <div class="fixado">
-      <h3>Fotos pro feed da semana</h3>
+      <h3>Fotos pro feed da semana · entregue em 10/12</h3>
       <div class="marcas marcas--fixado" data-grupo="hj-feed-1" data-qtd="7"></div>
       <p>Fotos normais do dia a dia, sem explícito. <b>Uma roupa diferente pra cada dia da semana</b>, e de cada roupa mande 2 ou 3 fotos. Com 7 roupas, a semana inteira fica pronta.</p>
       <p>Cada número é uma roupa.</p>
@@ -251,22 +251,43 @@
 
 
 
+    <div class="fixado" data-desde="2026-12-17">
+      <h3>Fotos pro feed da semana</h3>
+      <div class="marcas marcas--fixado" data-grupo="hj-feed-2" data-qtd="7"></div>
+      <p>Fotos normais do dia a dia, sem explícito. <b>Uma roupa diferente pra cada dia da semana</b>, e de cada roupa mande 2 ou 3 fotos.</p>
+      <p>Cada número é uma roupa.</p>
+    </div>
+
+    <p class="total prazo" data-prazo="2026-12-17">Fotos do feed agendadas até <b>17/12</b>. <b class="falta"></b> pra mandar as próximas.</p>
+
+    <h3 class="sub-titulo">Chamadas de vídeo gravadas</h3>
+    <p class="prazo-linha">Prazo: <b>segunda, 14/12</b> · <b data-contagem="2026-12-14"></b></p>
+    <p>Grave como se fosse uma chamada de verdade: olhando pra câmera e conversando com quem está do outro lado.</p>
+    <div class="tipos">
+      <div class="tipo"><div class="tipo-topo"><h3>Chamada de 5 minutos</h3><span class="qtd">1 vídeo</span></div><div class="marcas" data-grupo="ch-chamada5" data-qtd="1"></div></div>
+      <div class="tipo"><div class="tipo-topo"><h3>Chamada de 8 minutos</h3><span class="qtd">1 vídeo</span></div><div class="marcas" data-grupo="ch-chamada8" data-qtd="1"></div></div>
+      <div class="tipo"><div class="tipo-topo"><h3>Chamada de 10 minutos</h3><span class="qtd">1 vídeo</span></div><div class="marcas" data-grupo="ch-chamada10" data-qtd="1"></div></div>
+    </div>
+
     <h3 class="sub-titulo">Disparos da semana</h3>
     <div class="fixado" data-ate="2026-12-14">
       <h3>Segunda, 14/12 · convite pra chamada de vídeo</h3>
       <div class="marcas marcas--fixado" data-grupo="ds-1412" data-qtd="1"></div>
+      <p class="prazo-linha">Prazo: <b>segunda, 14/12</b> · <b data-contagem="2026-12-14"></b></p>
       <p>Vídeo curto convidando pra uma chamada de vídeo. Também vai pro feed.</p>
     </div>
 
     <div class="fixado" data-ate="2026-12-16">
       <h3>Quarta, 16/12 · na cama, chamando pra conversar</h3>
       <div class="marcas marcas--fixado" data-grupo="ds-1612" data-qtd="1"></div>
+      <p class="prazo-linha">Prazo: <b>quarta, 16/12</b> · <b data-contagem="2026-12-16"></b></p>
       <p>Deitada na cama, chamando pra conversar.</p>
     </div>
 
     <div class="fixado" data-ate="2026-12-18">
       <h3>Sexta, 18/12 · oferta</h3>
       <div class="marcas marcas--fixado" data-grupo="ds-1812" data-qtd="1"></div>
+      <p class="prazo-linha">Prazo: <b>sexta, 18/12</b> · <b data-contagem="2026-12-18"></b></p>
       <p>PPV de enfermeira: vídeo acompanhada de 5 a 8 minutos.</p>
       <p>A prévia de 40 segundos sai de um corte desse vídeo.</p>
     </div>
@@ -698,6 +719,15 @@ async function alternar(id, botao){
 (function(){
   const hoje = new Date().toLocaleDateString("en-CA",{timeZone:"America/Sao_Paulo"});
   document.querySelectorAll("[data-desde]").forEach(e=>{ if(hoje < e.dataset.desde) e.remove(); });
+  document.querySelectorAll("[data-prazo]").forEach(e=>{
+    const d=Math.round((new Date(e.dataset.prazo+"T12:00:00Z")-new Date(hoje+"T12:00:00Z"))/864e5);
+    if(d<=0){ e.remove(); return; }
+    const f=e.querySelector(".falta"); if(f) f.textContent = d===1 ? "Falta 1 dia" : `Faltam ${d} dias`;
+  });
+  document.querySelectorAll("[data-contagem]").forEach(e=>{
+    const d=Math.round((new Date(e.dataset.contagem+"T12:00:00Z")-new Date(hoje+"T12:00:00Z"))/864e5);
+    e.textContent = d>1 ? `faltam ${d} dias` : d===1 ? "falta 1 dia" : d===0 ? "é hoje" : "venceu";
+  });
   document.querySelectorAll("[data-ate]").forEach(e=>{ if(hoje > e.dataset.ate) e.remove(); });
   const t=document.getElementById("hoje-data");
   if(t) t.textContent = "Hoje · " + new Date().toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo",weekday:"long",day:"2-digit",month:"2-digit"});
