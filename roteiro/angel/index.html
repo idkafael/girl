@@ -166,8 +166,8 @@
   .tinder{margin:28px 0;padding:18px;border:3px solid var(--preto,#111);background:#fff;box-shadow:6px 6px 0 var(--rosa)}
   .tinder .sub-titulo{margin-top:0}
   .tinder-cont{font-weight:800;margin:0 0 10px}
-  .tinder-video iframe,.reel-ref iframe{width:100%;max-width:400px;height:620px;border:0;display:block;margin:0 auto;background:#000}
-  .reel-ref iframe{height:560px;margin-top:10px}
+  .tinder-video video,.reel-ref video{width:100%;max-width:400px;max-height:70vh;display:block;margin:0 auto;background:#000}
+  .reel-ref video{margin-top:10px}
   .reel-ref summary{cursor:pointer;font-weight:700}
   .tinder-botoes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
   .tinder-botoes button{font-family:inherit;font-weight:800;font-size:16px;padding:16px;border:3px solid #111;cursor:pointer}
@@ -271,25 +271,25 @@
     <div class="fixado" data-reel="DgaCU2MB6sl" hidden>
       <h3>Gravar este reels</h3>
       <div class="marcas marcas--fixado" data-grupo="rl-DgaCU2MB6sl" data-qtd="1"></div>
-      <details class="reel-ref"><summary>Ver a referência</summary><iframe src="https://www.instagram.com/reel/DgaCU2MB6sl/embed/" loading="lazy" scrolling="no" allowfullscreen></iframe></details>
+      <details class="reel-ref"><summary>Ver a referência</summary><video src="/roteiro/angel/ref/DgaCU2MB6sl.mp4" controls playsinline preload="none"></video></details>
     </div>
 
     <div class="fixado" data-reel="Dgqquq8BsYY" hidden>
       <h3>Gravar este reels</h3>
       <div class="marcas marcas--fixado" data-grupo="rl-Dgqquq8BsYY" data-qtd="1"></div>
-      <details class="reel-ref"><summary>Ver a referência</summary><iframe src="https://www.instagram.com/reel/Dgqquq8BsYY/embed/" loading="lazy" scrolling="no" allowfullscreen></iframe></details>
+      <details class="reel-ref"><summary>Ver a referência</summary><video src="/roteiro/angel/ref/Dgqquq8BsYY.mp4" controls playsinline preload="none"></video></details>
     </div>
 
     <div class="fixado" data-reel="Dgk_z18N9ps" hidden>
       <h3>Gravar este reels</h3>
       <div class="marcas marcas--fixado" data-grupo="rl-Dgk_z18N9ps" data-qtd="1"></div>
-      <details class="reel-ref"><summary>Ver a referência</summary><iframe src="https://www.instagram.com/reel/Dgk_z18N9ps/embed/" loading="lazy" scrolling="no" allowfullscreen></iframe></details>
+      <details class="reel-ref"><summary>Ver a referência</summary><video src="/roteiro/angel/ref/Dgk_z18N9ps.mp4" controls playsinline preload="none"></video></details>
     </div>
 
     <div class="fixado" data-reel="DWRBtNfARDm" hidden>
       <h3>Gravar este reels</h3>
       <div class="marcas marcas--fixado" data-grupo="rl-DWRBtNfARDm" data-qtd="1"></div>
-      <details class="reel-ref"><summary>Ver a referência</summary><iframe src="https://www.instagram.com/reel/DWRBtNfARDm/embed/" loading="lazy" scrolling="no" allowfullscreen></iframe></details>
+      <details class="reel-ref"><summary>Ver a referência</summary><video src="/roteiro/angel/ref/DWRBtNfARDm.mp4" controls playsinline preload="none"></video></details>
     </div>
 
 
@@ -808,7 +808,7 @@ function pintar(){
     tb.hidden = pend.length===0;
     if(pend.length){
       const c=pend[0];
-      if(tb.dataset.atual!==c){ tb.dataset.atual=c; tb.querySelector(".tinder-video").innerHTML=`<iframe src="https://www.instagram.com/reel/${c}/embed/" scrolling="no" allowfullscreen></iframe>`; }
+      if(tb.dataset.atual!==c){ tb.dataset.atual=c; tb.querySelector(".tinder-video").innerHTML=`<video src="/roteiro/angel/ref/${c}.mp4" controls playsinline preload="metadata"></video>`; }
       tb.querySelector(".tinder-cont").textContent = `${REELS.length-pend.length+1} de ${REELS.length}`;
     }
   }
