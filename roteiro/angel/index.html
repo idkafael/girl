@@ -165,6 +165,7 @@
   .fixado.completo h3::after{content:" · concluído";color:#16A34A}
   .tinder{margin:28px 0;padding:18px;border:3px solid var(--preto,#111);background:#fff;box-shadow:6px 6px 0 var(--rosa)}
   .tinder .sub-titulo{margin-top:0}
+  .aprovados{margin:0 0 28px}
   .tinder-cont{font-weight:800;margin:0 0 10px}
   .tinder-video video,.reel-ref video{width:100%;max-width:400px;max-height:70vh;display:block;margin:0 auto;background:#000}
   .reel-ref video{margin-top:10px}
@@ -267,31 +268,6 @@
         <button type="button" class="tinder-sim" onclick="decidir(true)">♥ Vou gravar</button>
       </div>
     </div>
-
-    <div class="fixado" data-reel="DgaCU2MB6sl" hidden>
-      <h3>Gravar este reels</h3>
-      <div class="marcas marcas--fixado" data-grupo="rl-DgaCU2MB6sl" data-qtd="1"></div>
-      <details class="reel-ref"><summary>Ver a referência</summary><video src="/roteiro/angel/ref/DgaCU2MB6sl.mp4" controls playsinline preload="none"></video></details>
-    </div>
-
-    <div class="fixado" data-reel="Dgqquq8BsYY" hidden>
-      <h3>Gravar este reels</h3>
-      <div class="marcas marcas--fixado" data-grupo="rl-Dgqquq8BsYY" data-qtd="1"></div>
-      <details class="reel-ref"><summary>Ver a referência</summary><video src="/roteiro/angel/ref/Dgqquq8BsYY.mp4" controls playsinline preload="none"></video></details>
-    </div>
-
-    <div class="fixado" data-reel="Dgk_z18N9ps" hidden>
-      <h3>Gravar este reels</h3>
-      <div class="marcas marcas--fixado" data-grupo="rl-Dgk_z18N9ps" data-qtd="1"></div>
-      <details class="reel-ref"><summary>Ver a referência</summary><video src="/roteiro/angel/ref/Dgk_z18N9ps.mp4" controls playsinline preload="none"></video></details>
-    </div>
-
-    <div class="fixado" data-reel="DWRBtNfARDm" hidden>
-      <h3>Gravar este reels</h3>
-      <div class="marcas marcas--fixado" data-grupo="rl-DWRBtNfARDm" data-qtd="1"></div>
-      <details class="reel-ref"><summary>Ver a referência</summary><video src="/roteiro/angel/ref/DWRBtNfARDm.mp4" controls playsinline preload="none"></video></details>
-    </div>
-
 
     <div class="fixado">
       <h3>Começar a postar no Instagram da historinha</h3>
@@ -709,6 +685,34 @@
       <p class="dica-marcas">Toque no número de cada mídia quando ela for entregue. A marcação fica salva e aparece igual pra você e pra agência.</p>
     </div>
 
+    <div class="aprovados" id="reels-aprovados" hidden>
+      <h3 class="sub-titulo">Reels aprovados</h3>
+      <p>Os reels que você marcou como “vou gravar” ficam aqui até serem entregues.</p>
+    <div class="fixado" data-reel="DgaCU2MB6sl" hidden>
+      <h3>Reels aprovado: gravar</h3>
+      <div class="marcas marcas--fixado" data-grupo="rl-DgaCU2MB6sl" data-qtd="1"></div>
+      <details class="reel-ref"><summary>Ver a referência</summary><video src="/roteiro/angel/ref/DgaCU2MB6sl.mp4" controls playsinline preload="none"></video></details>
+    </div>
+
+    <div class="fixado" data-reel="Dgqquq8BsYY" hidden>
+      <h3>Reels aprovado: gravar</h3>
+      <div class="marcas marcas--fixado" data-grupo="rl-Dgqquq8BsYY" data-qtd="1"></div>
+      <details class="reel-ref"><summary>Ver a referência</summary><video src="/roteiro/angel/ref/Dgqquq8BsYY.mp4" controls playsinline preload="none"></video></details>
+    </div>
+
+    <div class="fixado" data-reel="Dgk_z18N9ps" hidden>
+      <h3>Reels aprovado: gravar</h3>
+      <div class="marcas marcas--fixado" data-grupo="rl-Dgk_z18N9ps" data-qtd="1"></div>
+      <details class="reel-ref"><summary>Ver a referência</summary><video src="/roteiro/angel/ref/Dgk_z18N9ps.mp4" controls playsinline preload="none"></video></details>
+    </div>
+
+    <div class="fixado" data-reel="DWRBtNfARDm" hidden>
+      <h3>Reels aprovado: gravar</h3>
+      <div class="marcas marcas--fixado" data-grupo="rl-DWRBtNfARDm" data-qtd="1"></div>
+      <details class="reel-ref"><summary>Ver a referência</summary><video src="/roteiro/angel/ref/DWRBtNfARDm.mp4" controls playsinline preload="none"></video></details>
+    </div>
+    </div>
+
     <div class="tipos">
       <div class="tipo">
         <div class="tipo-topo"><h3>Personagem</h3><span class="qtd">base</span></div>
@@ -802,6 +806,7 @@ function pintar(){
     if(ok){ const irmaos=[...c.parentNode.children].filter(x=>x.classList.contains("fixado")); const ult=irmaos[irmaos.length-1]; if(ult!==c) ult.after(c); }
   });
   document.querySelectorAll("[data-reel]").forEach(el=>{ el.hidden = !(entregas["rl-"+el.dataset.reel+"-ok"]); });
+  const apr=document.getElementById("reels-aprovados"); if(apr) apr.hidden = !apr.querySelector("[data-reel]:not([hidden])");
   const tb=document.getElementById("tinder");
   if(tb && typeof REELS!=="undefined"){
     const pend=REELS.filter(c=>!entregas["rl-"+c+"-ok"] && !entregas["rl-"+c+"-no"]);

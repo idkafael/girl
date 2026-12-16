@@ -13,6 +13,7 @@ function acharEnv(fim, preferidos) {
 const URL_REDIS = acharEnv("_REST_API_URL", ["KV_REST_API_URL", "UPSTASH_REDIS_REST_URL"]) || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = acharEnv("_REST_API_TOKEN", ["KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN"]) || process.env.UPSTASH_REDIS_REST_TOKEN;
 const NOME = /^[a-z0-9-]{1,40}$/;
+const ITEM = /^[A-Za-z0-9_-]{1,60}$/; // ids dos reels têm maiúsculas e _
 
 async function redis(...cmd) {
   const r = await fetch(URL_REDIS, {
@@ -44,7 +45,7 @@ module.exports = async (req, res) => {
     }
     if (req.method === "POST") {
       const { roteiro, id, feito } = req.body || {};
-      if (!NOME.test(String(roteiro)) || !NOME.test(String(id))) {
+      if (!NOME.test(String(roteiro)) || !ITEM.test(String(id))) {
         return res.status(400).json({ ok: false, erro: "dados-invalidos" });
       }
       if (feito) await redis("HSET", `roteiro:${roteiro}`, id, new Date().toISOString());
