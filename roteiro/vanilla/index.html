@@ -163,6 +163,19 @@
   .tipo.completo{border-color:#16A34A;box-shadow:4px 4px 0 #16A34A}
   .fixado.completo{border-left-color:#16A34A;box-shadow:6px 6px 0 #16A34A;opacity:.8}
   .fixado.completo h3::after{content:" · concluído";color:#16A34A}
+  .tinder{margin:28px 0;padding:18px;border:3px solid var(--preto,#111);background:#fff;box-shadow:6px 6px 0 var(--rosa)}
+  .tinder .sub-titulo{margin-top:0}
+  .aprovados{margin:0 0 28px}
+  .tinder-cont{font-weight:800;margin:0 0 10px}
+  .tinder-video video,.reel-ref video{width:100%;max-width:400px;max-height:70vh;display:block;margin:0 auto;background:#000}
+  .reel-ref video{margin-top:10px}
+  .reel-ref summary{cursor:pointer;font-weight:700}
+  .ref-fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+  .ref-fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border:2px solid var(--preto)}
+  .tinder-botoes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .tinder-botoes button{font-family:inherit;font-weight:800;font-size:16px;padding:16px;border:3px solid #111;cursor:pointer}
+  .tinder-nao{background:#fff}
+  .tinder-sim{background:var(--rosa);color:#fff}
   .feitas{margin-top:28px;border:3px solid #16A34A;padding:12px 16px;background:#fff}
   .feitas summary{cursor:pointer;font-weight:800;color:#16A34A}
   .feitas .feitas-lista{display:grid;gap:16px;margin-top:14px}
@@ -239,6 +252,16 @@
       <span class="tag" id="hoje-data" style="background:var(--rosa)">Hoje</span>
       <h2>O que mandar hoje</h2>
       <p>Só isso por hoje. Quando mandar cada item, toque no número pra marcar como entregue.</p>
+    </div>
+
+    <div class="tinder" id="tinder" hidden>
+      <h3 class="sub-titulo">Reels pra você aprovar</h3>
+      <p class="tinder-cont"></p>
+      <div class="tinder-video"></div>
+      <div class="tinder-botoes">
+        <button type="button" class="tinder-nao" onclick="decidir(false)">✕ Não vou gravar</button>
+        <button type="button" class="tinder-sim" onclick="decidir(true)">♥ Vou gravar</button>
+      </div>
     </div>
 
     <div class="fixado">
@@ -623,7 +646,35 @@
     <div class="coleta-topo">
       <span class="tag" style="background:var(--rosa)">Etapa 2 · Instagram</span>
       <h2>Instagram</h2>
-      <p>A linha editorial do Instagram entra aqui em breve.</p>
+      <p>Os reels que você aprovar na aba Hoje aparecem aqui pra gravar.</p>
+    </div>
+
+    <div class="aprovados" id="reels-aprovados" hidden>
+      <h3 class="sub-titulo">Reels aprovados</h3>
+      <p>Os reels que você marcou como “vou gravar” ficam aqui até serem entregues.</p>
+    <div class="fixado" data-reel="DgaCU2MB6sl" hidden>
+      <h3>Reels aprovado: gravar</h3>
+      <div class="marcas marcas--fixado" data-grupo="rl-DgaCU2MB6sl" data-qtd="1"></div>
+      <details class="reel-ref"><summary>Ver a referência</summary><video src="/roteiro/angel/ref/DgaCU2MB6sl.mp4" controls playsinline preload="none"></video></details>
+    </div>
+
+    <div class="fixado" data-reel="Dgqquq8BsYY" hidden>
+      <h3>Reels aprovado: gravar</h3>
+      <div class="marcas marcas--fixado" data-grupo="rl-Dgqquq8BsYY" data-qtd="1"></div>
+      <details class="reel-ref"><summary>Ver a referência</summary><video src="/roteiro/angel/ref/Dgqquq8BsYY.mp4" controls playsinline preload="none"></video></details>
+    </div>
+
+    <div class="fixado" data-reel="Dgk_z18N9ps" hidden>
+      <h3>Reels aprovado: gravar</h3>
+      <div class="marcas marcas--fixado" data-grupo="rl-Dgk_z18N9ps" data-qtd="1"></div>
+      <details class="reel-ref"><summary>Ver a referência</summary><video src="/roteiro/angel/ref/Dgk_z18N9ps.mp4" controls playsinline preload="none"></video></details>
+    </div>
+
+    <div class="fixado" data-reel="DWRBtNfARDm" hidden>
+      <h3>Reels aprovado: gravar</h3>
+      <div class="marcas marcas--fixado" data-grupo="rl-DWRBtNfARDm" data-qtd="1"></div>
+      <details class="reel-ref"><summary>Ver a referência</summary><video src="/roteiro/angel/ref/DWRBtNfARDm.mp4" controls playsinline preload="none"></video></details>
+    </div>
     </div>
   </section>
 
@@ -690,6 +741,18 @@ function pintar(){
     c.classList.toggle("completo", ok);
     if(ok){ const irmaos=[...c.parentNode.children].filter(x=>x.classList.contains("fixado")); const ult=irmaos[irmaos.length-1]; if(ult!==c) ult.after(c); }
   });
+  document.querySelectorAll("[data-reel]").forEach(el=>{ el.hidden = !(entregas["rl-"+el.dataset.reel+"-ok"]); });
+  const apr=document.getElementById("reels-aprovados"); if(apr) apr.hidden = !apr.querySelector("[data-reel]:not([hidden])");
+  const tb=document.getElementById("tinder");
+  if(tb && typeof REELS!=="undefined"){
+    const pend=REELS.filter(c=>!entregas["rl-"+c+"-ok"] && !entregas["rl-"+c+"-no"]);
+    tb.hidden = pend.length===0;
+    if(pend.length){
+      const c=pend[0];
+      if(tb.dataset.atual!==c){ tb.dataset.atual=c; tb.querySelector(".tinder-video").innerHTML=`<video src="/roteiro/angel/ref/${c}.mp4" controls playsinline preload="metadata"></video>`; }
+      tb.querySelector(".tinder-cont").textContent = `${REELS.length-pend.length+1} de ${REELS.length}`;
+    }
+  }
   const box=document.getElementById("hoje-feitas");
   if(box){
     const lista=box.querySelector(".feitas-lista");
@@ -720,6 +783,17 @@ function pintar(){
     if(fill) fill.style.width=pct+"%";
     if(txt) txt.textContent = bancoOk ? `${f} de ${bs.length} mídias entregues (${pct}%)` : "Marcações ainda não ativadas: falta conectar o banco na Vercel.";
   });
+}
+const REELS = ["DgaCU2MB6sl", "Dgqquq8BsYY", "Dgk_z18N9ps", "DWRBtNfARDm"];
+async function decidir(ok){
+  const tb=document.getElementById("tinder"), c=tb.dataset.atual; if(!c) return;
+  tb.querySelectorAll("button").forEach(b=>b.disabled=true);
+  try{
+    const r = await fetch("/api/entregas", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({roteiro:ROTEIRO, id:"rl-"+c+(ok?"-ok":"-no"), feito:true})});
+    const j = await r.json(); if(j.ok) entregas = j.itens || {};
+  }catch(e){}
+  tb.querySelectorAll("button").forEach(b=>b.disabled=false);
+  pintar();
 }
 async function carregar(){
   try{
