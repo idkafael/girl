@@ -234,6 +234,14 @@
 </header>
 
 <main class="wrap">
+  <section class="calendario" id="cal-agenda">
+    <div class="cal-topo">
+      <h2>Calendário</h2>
+      <p class="cal-legenda">Próximos 14 dias · ✓ = já está agendado</p>
+    </div>
+    <div class="cal-dias"></div>
+  </section>
+
   <section class="coleta" id="coleta-hoje" data-so="hj">
     <div class="coleta-topo">
       <span class="tag" id="hoje-data" style="background:var(--rosa)">Hoje</span>
@@ -539,6 +547,7 @@
 
 <footer>Roteiro interno da <b>Girl Agência</b>. Página fora do site: só acessa quem tem o link.</footer>
 
+<script src="/roteiro/calendario.js"></script>
 <script>
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));}
 // ---- marcações de entrega (salvas no banco, iguais pra todos) ----
@@ -653,6 +662,9 @@ async function alternar(id, botao){
   const t=document.getElementById("hoje-data");
   if(t) t.textContent = "Hoje · " + new Date().toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo",weekday:"long",day:"2-digit",month:"2-digit"});
 })();
+const CALENDARIO = {};
+const _pintarBase = pintar; pintar = function(){ _pintarBase(); if(window.pintarCalendario) pintarCalendario(); };
+if(window.montarCalendario) montarCalendario();
 montarMarcas(); pintar(); carregar();
 setInterval(carregar, 20000);
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) carregar(); });
