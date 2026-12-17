@@ -250,9 +250,11 @@
   <section class="calendario" id="cal-agenda">
     <div class="cal-topo">
       <h2>Calendário</h2>
-      <p class="cal-legenda">Próximos 14 dias · ✓ = já está agendado</p>
+      <p class="cal-legenda">4 semanas, de segunda a domingo</p>
     </div>
     <div class="cal-dias"></div>
+    <div class="cal-faq"></div>
+    <div class="cal-notas"></div>
   </section>
 
   <section class="coleta" id="coleta-hoje" data-so="hj">
@@ -886,7 +888,7 @@ async function alternar(id, botao){
   const t=document.getElementById("hoje-data");
   if(t) t.textContent = "Hoje · " + new Date().toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo",weekday:"long",day:"2-digit",month:"2-digit"});
 })();
-const CALENDARIO = {"2026-12-18": [{"t": "Disparo", "d": "Oferta: PPV com a roupa natalina", "q": 1}, {"t": "Feed", "d": "Post no feed", "q": 1}], "2026-12-17": [{"t": "Feed", "d": "Post no feed", "q": 1}], "2026-12-19": [{"t": "Feed", "d": "Post no feed", "q": 1}], "2026-12-20": [{"t": "Feed", "d": "Post no feed", "q": 1}], "2026-12-21": [{"t": "Feed", "d": "Post no feed", "q": 1}], "2026-12-22": [{"t": "Feed", "d": "Post no feed", "q": 1}], "2026-12-23": [{"t": "Feed", "d": "Post no feed", "q": 1}], "2026-12-24": [{"t": "Feed", "d": "Post no feed", "q": 1}], "2026-12-25": [{"t": "Feed", "d": "Post no feed", "q": 1}], "2026-12-26": [{"t": "Feed", "d": "Post no feed", "q": 1}], "2026-12-27": [{"t": "Feed", "d": "Post no feed", "q": 1}], "2026-12-28": [{"t": "Feed", "d": "Post no feed", "q": 1}], "2026-12-29": [{"t": "Feed", "d": "Post no feed", "q": 1}], "2026-12-30": [{"t": "Feed", "d": "Post no feed", "q": 1}]};
+const CALENDARIO = {"2026-12-18": [{"t": "Disparo", "d": "Oferta: PPV com a roupa natalina", "q": 1}, {"t": "Feed", "q": 1}], "2026-12-17": [{"t": "Feed", "q": 1}], "2026-12-19": [{"t": "Feed", "q": 1}], "2026-12-20": [{"t": "Feed", "q": 1}], "2026-12-21": [{"t": "Feed", "q": 1}], "2026-12-22": [{"t": "Feed", "q": 1}], "2026-12-23": [{"t": "Feed", "q": 1}], "2026-12-24": [{"t": "Feed", "q": 1}], "2026-12-25": [{"t": "Feed", "q": 1}], "2026-12-26": [{"t": "Feed", "q": 1}], "2026-12-27": [{"t": "Feed", "q": 1}], "2026-12-28": [{"t": "Feed", "q": 1}], "2026-12-29": [{"t": "Feed", "q": 1}], "2026-12-30": [{"t": "Feed", "q": 1}]};
 const _pintarBase = pintar; pintar = function(){ _pintarBase(); if(window.pintarCalendario) pintarCalendario(); };
 if(window.montarCalendario) montarCalendario();
 montarMarcas(); pintar(); carregar();
